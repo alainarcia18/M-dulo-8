@@ -1,0 +1,19 @@
+# Entorno virtual
+.venv/
+venv/
+env/
+
+# Variables de entorno sensibles
+.env
+
+# Caché de Python y archivos temporales de Celery
+__pycache__/
+*.py[cod]
+*$py.class
+celerybeat-schedule*
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
