@@ -1,0 +1,20 @@
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.stat-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+}
+
+.table > tbody > tr > td {
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+}
+
+.flash-container .alert {
+    border: none;
+}

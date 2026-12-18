@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% from "macros.html" import tabla_libros %}
+
+{% block title %}Listado de Libros | Biblioteca Personal{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <h1 class="h3 fw-bold mb-1">Mi Biblioteca Personal</h1>
+        <p class="text-muted mb-0">Gestiona, busca y actualiza tus libros almacenados en KeyDB.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('buscar_libros') }}" class="btn btn-outline-primary">
+            <i class="bi bi-search me-1"></i>Buscar libros
+        </a>
+        <a href="{{ url_for('agregar_libro') }}" class="btn btn-primary shadow-sm">
+            <i class="bi bi-plus-lg me-1"></i>Nuevo libro
+        </a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card stat-card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase fw-semibold">Total</div>
+                <div class="fs-3 fw-bold text-primary">{{ resumen.total }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase fw-semibold">Leídos</div>
+                <div class="fs-3 fw-bold text-success">{{ resumen.leidos }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase fw-semibold">Leyendo</div>
+                <div class="fs-3 fw-bold text-warning">{{ resumen.leyendo }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase fw-semibold">Pendientes</div>
+                <div class="fs-3 fw-bold text-secondary">{{ resumen.pendientes }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+        <h2 class="h6 fw-semibold mb-0">Libros registrados ({{ libros|length }})</h2>
+    </div>
+
+    {% if libros %}
+        {{ tabla_libros(libros) }}
+    {% else %}
+        <div class="card-body text-center py-5">
+            <i class="bi bi-journal-x display-5 text-muted d-block mb-3"></i>
+            {% if error_conexion %}
+                <h3 class="h5 fw-semibold text-danger">Sin conexión a KeyDB</h3>
+                <p class="text-muted mb-0">Inicia KeyDB o revisa tu archivo <code>.env</code> y recarga la página.</p>
+            {% else %}
+                <h3 class="h5 fw-semibold">Tu biblioteca está vacía</h3>
+                <p class="text-muted mb-3">Agrega tu primer libro para comenzar a gestionar tus lecturas.</p>
+                <a href="{{ url_for('agregar_libro') }}" class="btn btn-primary btn-sm">
+                    <i class="bi bi-plus-circle me-1"></i>Agregar primer libro
+                </a>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

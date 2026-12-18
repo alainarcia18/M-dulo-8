@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Notificación - Biblioteca Personal</title>
+</head>
+<body style="margin:0;padding:24px;background-color:#f4f6f9;font-family:Arial,Helvetica,sans-serif;color:#1f2937;">
+    <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e5e7eb;">
+        <tr>
+            <td style="background:{% if accion == 'eliminado' %}#dc3545{% else %}#0d6efd{% endif %};color:#ffffff;padding:18px 24px;">
+                <h1 style="margin:0;font-size:18px;font-weight:700;">
+                    Biblioteca Personal &middot;
+                    {% if accion == 'eliminado' %}
+                        Libro eliminado
+                    {% else %}
+                        Libro agregado
+                    {% endif %}
+                </h1>
+            </td>
+        </tr>
+        <tr>
+            <td style="padding:24px;">
+                <p style="margin:0 0 16px 0;font-size:15px;line-height:1.5;">
+                    {{ resumen_accion }}
+                </p>
+
+                <table width="100%" cellpadding="8" cellspacing="0" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:14px;">
+                    <tr>
+                        <td style="font-weight:700;color:#475569;width:35%;">Título:</td>
+                        <td style="color:#0f172a;">{{ libro.titulo }}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:700;color:#475569;">Autor:</td>
+                        <td style="color:#0f172a;">{{ libro.autor }}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:700;color:#475569;">Género:</td>
+                        <td style="color:#0f172a;">{{ libro.genero }}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:700;color:#475569;">Estado:</td>
+                        <td style="color:#0f172a;">{{ libro.estado }}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:700;color:#475569;">Fecha y hora:</td>
+                        <td style="color:#0f172a;">{{ fecha_hora }}</td>
+                    </tr>
+                </table>
+
+                <p style="margin:18px 0 0 0;font-size:12px;color:#64748b;">
+                    Este correo fue enviado de forma asíncrona mediante Celery y KeyDB.
+                </p>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

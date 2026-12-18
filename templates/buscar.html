@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% from "macros.html" import tabla_libros %}
+
+{% block title %}Buscar Libros | Biblioteca Personal{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <h1 class="h3 fw-bold mb-1">
+            <i class="bi bi-search text-primary me-2"></i>Buscar libros
+        </h1>
+        <p class="text-muted mb-0">Filtra dinámicamente por título, autor, género o estado de lectura.</p>
+    </div>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Volver al listado
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <form method="GET" action="{{ url_for('buscar_libros') }}" class="row g-3 align-items-end">
+            <div class="col-12 col-md-5">
+                <label for="q" class="form-label fw-semibold small">Término de búsqueda</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white">
+                        <i class="bi bi-search text-muted"></i>
+                    </span>
+                    <input
+                        type="text"
+                        id="q"
+                        name="q"
+                        class="form-control"
+                        placeholder="Ej. García Márquez, Dune, Ciencia ficción..."
+                        value="{{ termino }}"
+                    >
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-2">
+                <label for="campo" class="form-label fw-semibold small">Buscar en</label>
+                <select id="campo" name="campo" class="form-select">
+                    <option value="todos" {% if campo == 'todos' %}selected{% endif %}>Todos</option>
+                    <option value="titulo" {% if campo == 'titulo' %}selected{% endif %}>Título</option>
+                    <option value="autor" {% if campo == 'autor' %}selected{% endif %}>Autor</option>
+                    <option value="genero" {% if campo == 'genero' %}selected{% endif %}>Género</option>
+                </select>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-2">
+                <label for="estado" class="form-label fw-semibold small">Estado</label>
+                <select id="estado" name="estado" class="form-select">
+                    <option value="todos" {% if estado == 'todos' %}selected{% endif %}>Todos</option>
+                    {% for opcion in estados %}
+                        <option value="{{ opcion }}" {% if estado == opcion %}selected{% endif %}>
+                            {{ opcion }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-12 col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-grow-1">
+                    <i class="bi bi-funnel me-1"></i>Filtrar
+                </button>
+                {% if busqueda_activa %}
+                    <a href="{{ url_for('buscar_libros') }}" class="btn btn-outline-secondary" title="Limpiar filtros">
+                        <i class="bi bi-x-lg"></i>
+                    </a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+        <h2 class="h6 fw-semibold mb-0">
+            {% if busqueda_activa %}
+                Resultados encontrados ({{ libros|length }})
+            {% else %}
+                Todos los libros disponibles ({{ libros|length }})
+            {% endif %}
+        </h2>
+        {% if busqueda_activa %}
+            <span class="badge text-bg-primary">Filtro activo</span>
+        {% endif %}
+    </div>
+
+    {% if libros %}
+        {{ tabla_libros(libros) }}
+    {% else %}
+        <div class="card-body text-center py-5">
+            <i class="bi bi-search display-5 text-muted d-block mb-3"></i>
+            {% if error_conexion %}
+                <h3 class="h5 fw-semibold text-danger">Sin conexión a KeyDB</h3>
+                <p class="text-muted mb-0">Verifica tu archivo <code>.env</code> y vuelve a intentarlo.</p>
+            {% elif busqueda_activa %}
+                <h3 class="h5 fw-semibold">No se encontraron coincidencias</h3>
+                <p class="text-muted mb-3">
+                    No hay libros que coincidan con los filtros seleccionados.
+                </p>
+                <a href="{{ url_for('buscar_libros') }}" class="btn btn-outline-primary btn-sm">
+                    Limpiar búsqueda
+                </a>
+            {% else %}
+                <h3 class="h5 fw-semibold">Aún no hay libros registrados</h3>
+                <p class="text-muted mb-3">Agrega un libro para poder buscarlo desde esta sección.</p>
+                <a href="{{ url_for('agregar_libro') }}" class="btn btn-primary btn-sm">
+                    <i class="bi bi-plus-circle me-1"></i>Agregar libro
+                </a>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

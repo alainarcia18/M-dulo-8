@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "macros.html" import formulario_libro %}
+
+{% block title %}Agregar Libro | Biblioteca Personal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-7">
+        <div class="mb-3">
+            <a href="{{ url_for('index') }}" class="text-decoration-none small text-muted">
+                <i class="bi bi-arrow-left me-1"></i>Volver al listado
+            </a>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3">
+                <h1 class="h4 fw-bold mb-0">
+                    <i class="bi bi-plus-circle text-primary me-2"></i>Agregar nuevo libro
+                </h1>
+            </div>
+            <div class="card-body p-4">
+                {{ formulario_libro(url_for('agregar_libro'), libro, estados, 'Guardar libro', 'bi-save') }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
